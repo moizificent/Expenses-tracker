@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Premium Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- LEFT PANEL -->
+  <div class="panel left">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">💰</div>
+        <h1>Expense Tracker</h1>
+      </div>
+
+      <!-- Light/Dark Switch -->
+      <label class="switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="balance-card">
+      <span>Balance</span>
+      <span id="balance" class="balance">$0.00</span>
+    </div>
+
+    <form id="txForm" class="form">
+      <div class="row">
+        <select id="txType" class="input smallsel">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <select id="category" class="input smallsel">
+          <option>Salary</option>
+          <option>Business</option>
+          <option>Groceries</option>
+          <option>Transport</option>
+          <option>Shopping</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <input id="description" class="input" placeholder="Description (e.g. Salary)">
+      <input id="amount" class="input" type="number" placeholder="Amount">
+      <input id="date" class="input" type="date">
+
+      <button class="btn" type="submit">Add Transaction</button>
+    </form>
+
+    <div class="controls">
+      <button id="quickBtn" class="btn alt">Quick Add</button>
+      <button id="clearAll" class="btn alt">Clear All</button>
+    </div>
+
+    <ul id="history" class="history"></ul>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel right">
+    <div class="overview">
+      <div class="ov-header">
+        <h3>Monthly Overview</h3>
+      </div>
+      <canvas id="chart" height="200"></canvas>
+    </div>
+
+    <h3>By Category</h3>
+    <ul id="byCategory" class="flat-list"></ul>
+
+    <h3>Totals</h3>
+    <ul class="flat-list">
+      <li><span>Income:</span><strong id="income">$0.00</strong></li>
+      <li><span>Expenses:</span><strong id="expenses">$0.00</strong></li>
+    </ul>
+
+    <h3>Export / Import</h3>
+    <button id="exportBtn" class="btn alt">Export Backup</button>
+    <button id="importBtn" class="btn alt">Import Backup</button>
+    <input type="file" id="importFile" hidden>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
